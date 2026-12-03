@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body { background: linear-gradient(to right, #667eea, #764ba2); }
+.card { border-radius: 20px; }
+</style>
+</head>
+
+<body>
+
+<div class="container mt-4">
+<div class="card p-4 shadow">
+
+<h2 class="text-center text-light">🎓 Student Dashboard</h2>
+
+<div class="d-flex justify-content-between">
+<p class="text-light">Welcome {{session['username']}} ({{role}})</p>
+<a href="/logout" class="btn btn-danger">Logout</a>
+</div>
+
+<a href="/export" class="btn btn-success mb-3">⬇ Export CSV</a>
+
+<form method="POST" action="/add_student" class="row g-2 mb-3">
+<input name="name" class="form-control col" placeholder="Name" required>
+<input name="roll" class="form-control col" placeholder="Roll" required>
+<input name="branch" class="form-control col" placeholder="Branch" required>
+<button class="btn btn-warning col">Add</button>
+</form>
+
+<form method="GET" class="mb-3">
+<input name="search" class="form-control" placeholder="🔍 Search">
+</form>
+
+<table class="table table-dark table-hover">
+<tr>
+<th>ID</th><th>Name</th><th>Roll</th><th>Branch</th><th>Action</th>
+</tr>
+
+{% for s in students %}
+<tr>
+<td>{{s[0]}}</td>
+<td>{{s[1]}}</td>
+<td>{{s[2]}}</td>
+<td>{{s[3]}}</td>
+<td>
+<a href="/edit/{{s[0]}}" class="btn btn-warning btn-sm">Edit</a>
+<a href="/delete_student/{{s[0]}}" class="btn btn-danger btn-sm">Delete</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+<canvas id="chart"></canvas>
+
+</div>
+</div>
+
+<script>
+let labels = {{ chart_data | map(attribute=0) | list | tojson }};
+let values = {{ chart_data | map(attribute=1) | list | tojson }};
+
+new Chart(document.getElementById("chart"), {
+    type: "bar",
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Students per Branch",
+            data: values
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
