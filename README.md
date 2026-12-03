@@ -27,3 +27,6 @@ This is a web-based Student Management System developed using Python (Flask). It
 <img width="1366" height="768" alt="2026-04-03 (8)" src="https://github.com/user-attachments/assets/af55b0e9-892c-4219-b46e-127405bb6998" />
 ##Author
 Rakada Nirmala Orsu
+
+Modified by Afshan Hassan. Original project: https://github.com/codewithlogic18/student-management-system
+Login: username admin, password admin
